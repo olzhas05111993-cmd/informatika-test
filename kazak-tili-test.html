@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Қазақ тілі — тест</title>
+<meta name="claude:search" content="Онлайн-тест по казахскому языку (қазақ тілі) из 40 вопросов с вариантами A–D и таймером 40 минут. Тест идёт в полноэкранном режиме: при смене вкладки или выходе из fullscreen блокируется и снимается кодом преподавателя. Похож на школьный или колледжный экзамен-квиз.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--mut:#667085;--ac:#2563eb;--acs:#e8efff;--bd:#d9dee8;--ok:#15803d;--bad:#b91c1c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11141b;--card:#1a1f2b;--tx:#e8ebf2;--mut:#9aa3b5;--ac:#6b9cff;--acs:#22304d;--bd:#2c3446;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#11141b;--card:#1a1f2b;--tx:#e8ebf2;--mut:#9aa3b5;--ac:#6b9cff;--acs:#22304d;--bd:#2c3446;--ok:#4ade80;--bad:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:16px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:14px}
+h1{font-size:1.5rem;margin:0 0 8px}
+p{margin:0 0 10px;color:var(--mut)}
+input{width:100%;padding:12px;margin:6px 0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:12px 18px;background:var(--ac);color:#fff}
+button.g{background:var(--acs);color:var(--ac)}
+button:disabled{opacity:.4;cursor:default}
+.top{position:sticky;top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 16px;margin-bottom:14px;z-index:5}
+.t{font-weight:700;font-variant-numeric:tabular-nums}
+.t.lo{color:var(--bad)}
+.q{font-size:1.1rem;font-weight:600;margin-bottom:14px}
+.o{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--bd);margin-bottom:8px}
+.o.s{background:var(--acs);border-color:var(--ac)}
+.o.ok{border-color:var(--ok);background:transparent}
+.o.no{border-color:var(--bad)}
+.nav{display:flex;justify-content:space-between;gap:8px}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.map button{width:36px;height:36px;padding:0;background:var(--bg);color:var(--tx);border:1px solid var(--bd);font-size:.85rem}
+.map button.d{background:var(--acs);border-color:var(--ac)}
+.map button.cur{outline:2px solid var(--ac)}
+#lock{position:fixed;inset:0;background:rgba(10,12,18,.96);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:99}
+#lock.on{display:flex}
+#lock input{max-width:260px;text-align:center}
+.big{font-size:3rem;font-weight:800}
+.hide{display:none}
+.err{color:var(--bad);min-height:1.4em}
+li{margin-bottom:4px}
+.r{border-top:1px solid var(--bd);padding:10px 0;font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="w">
+
+<div id="s0" class="c">
+<h1>Қазақ тілі</h1>
+<p>Зат есім, есімдік, септік, жалғаулар, сын есім. 40 сұрақ, 40 минут.</p>
+<p>Тест кезінде терезені жиюға, қойындыны ауыстыруға және толық экран режимінен шығуға болмайды. Тест бірден құлыпталады, жалғастыру үшін оқытушының коды керек. Барлық бұзушылықтар жазылады.</p>
+<label>Тегі мен аты<input id="nm" autocomplete="off"></label>
+<label>Тобы<input id="gr" autocomplete="off"></label>
+<button id="go">Тестті бастау</button>
+<p class="err" id="e0"></p>
+</div>
+
+<div id="s1" class="hide">
+<div class="top"><span id="prog">1 / 40</span><span class="t" id="tm">40:00</span></div>
+<div class="c"><div class="q" id="qt"></div><div id="ops"></div></div>
+<div class="nav"><button class="g" id="pv">← Артқа</button><button id="nx">Келесі →</button></div>
+<div class="map" id="map"></div>
+<p style="margin-top:16px"><button class="g" id="fin">Тестті аяқтау</button></p>
+</div>
+
+<div id="s2" class="hide">
+<div class="c"><h1>Нәтиже</h1>
+<div class="big" id="sc"></div><p id="who"></p><p id="vl"></p><p id="snd"></p></div>
+<div class="c"><b>Қателер талдауы</b><div id="rv"></div></div>
+</div>
+
+</div>
+
+<div id="lock"><div>
+<h1>Тест құлыпталды</h1>
+<p style="color:#cbd2e0">Оқытушыны шақырыңыз. Таймер жүріп жатыр.</p>
+<input id="cd" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="ПИН-код" autocomplete="off">
+<div><button id="ul">Құлыпты ашу</button></div>
+<p class="err" id="e1"></p>
+</div></div>
+
+<script>
+var TEACHER_CODE="4827";
+var SHEET_URL="https://script.google.com/macros/s/AKfycbz56oAWgXCV5tq2zcgHegw1yZcbGbFm9DYDPpZ1yFzEKacOf-gN3I8XldJawadxxEvL6A/exec"; /* сюда вставьте ссылку Apps Script (…/exec) */
+var RES={};
+function send(){
+var el=$("snd");
+var okf=function(){el.textContent="Нәтиже оқытушыға жіберілді."},bad=function(){el.innerHTML='Жіберу сәтсіз болды. <button class="g" id="rt">Қайта жіберу</button>';$("rt").onclick=send};
+if(window.google&&google.script&&google.script.run){el.textContent="Нәтиже жіберілуде…";google.script.run.withSuccessHandler(okf).withFailureHandler(bad).saveResult(RES);return}
+if(!SHEET_URL){el.textContent="";return}
+el.textContent="Нәтиже жіберілуде…";
+fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(RES)}).then(function(){el.textContent="Нәтиже оқытушыға жіберілді."}).catch(function(){el.innerHTML='Жіберу сәтсіз болды. <button class="g" id="rt">Қайта жіберу</button>';$("rt").onclick=send});
+}
+var DUR=40*60;
+var Q=[
+"Буын үндестігіне сәйкес жалғанған сөзді анықтаңыз.|Кітаплар|Өнерпаздар|Қаламдар|Мектеплар",
+"Тек жіңішке дауысты дыбыстардан құралған сөзді табыңыз.|Өркениет|Құрылыс|Болашақ|Адамгершілік",
+"«Мектеп» сөзіндегі дауыссыз дыбыстардың түрін анықтаңыз.|Ұяң, үнді|Қатаң, ұяң|Тек қатаң|Тек үнді",
+"Жалқы есімдер қатарын көрсетіңіз.|Қала, ауыл, мектеп|Алматы, Ертіс, Абай|Өзен, көл, тау|Мұғалім, дәрігер, студент",
+"Жалпы есімді анықтаңыз.|Қазақстан|Астана|Іле|Колледж",
+"Зат есімнің көпше түрін көрсетіңіз.|Студенттің|Студенттер|Студентке|Студентпен",
+"Тәуелдік жалғауы жалғанған сөзді табыңыз.|Кітаптар|Кітапты|Кітабым|Кітаппен",
+"Сөйлемдегі зат есімдерді анықтаңыз: «Студенттер кітапханада ғылыми әдебиеттерді оқыды».|Студенттер, кітапханада, әдебиеттерді|Ғылыми, оқыды|Кітапханада, ғылыми|Оқыды, студенттер",
+"«Қызметкер» сөзіне көптік жалғауын дұрыс жалғаңыз.|Қызметкерлар|Қызметкерлер|Қызметкердер|Қызметкертар",
+"«Біздің» сөзіне сәйкес «колледж» сөзін тәуелдеңіз.|Колледжім|Колледжің|Колледжі|Колледжіміз",
+"«Сіздердің» сөзіне сәйкес «жоба» сөзін тәуелдеңіз.|Жобамыз|Жобаларың|Жобаларыңыз|Жобасы",
+"«Олардың» сөзіне сәйкес «мақсат» сөзін тәуелдеңіз.|Мақсатым|Мақсатың|Мақсатымыз|Мақсаттары",
+"«Мен» есімдігімен «жауапты маман» тіркесін дұрыс жіктеңіз.|Мен жауапты мамансың.|Мен жауапты маманмын.|Мен жауапты мамансыз.|Мен жауапты маман.",
+"«Сендер» есімдігімен «белсенді студент» тіркесін дұрыс жіктеңіз.|Сендер белсенді студентпіз.|Сендер белсенді студентсіздер.|Сендер белсенді студентсіңдер.|Сендер белсенді студентпін.",
+"«Сіз» есімдігіне сәйкес дұрыс жалғауды таңдаңыз: «Сіз тәжірибелі дәрігер...».|-мін|-сің|-сіз|-міз",
+"«Біз» есімдігіне сәйкес дұрыс нұсқаны табыңыз.|Біз болашақ маманмын.|Біз болашақ мамансың.|Біз болашақ маманбыз.|Біз болашақ мамансыз.",
+"«Студенттің» сөзіндегі жалғауды анықтаңыз.|Көптік жалғауы|Тәуелдік жалғауы|Септік жалғауы|Жіктік жалғауы",
+"«Достарымызбен» сөзіндегі жалғаулардың ретін анықтаңыз.|Тәуелдік + көптік + септік|Көптік + тәуелдік + септік|Септік + көптік + тәуелдік|Жіктік + тәуелдік + көптік",
+"«Кітаптарыңды» сөзіндегі жалғауларды анықтаңыз.|Көптік + тәуелдік + септік|Тәуелдік + септік + көптік|Септік + көптік + жіктік|Көптік + жіктік + септік",
+"«Менің досым университетте оқиды» сөйлеміндегі тәуелдік жалғаулы сөзді табыңыз.|Менің|Досым|Университетте|Оқиды",
+"Ілік септігіндегі сөзді көрсетіңіз.|Қалаға|Қаланың|Қаланы|Қаладан",
+"«Студент кітапханаға барды» сөйлеміндегі «кітапханаға» сөзі қай септікте тұр?|Ілік|Барыс|Табыс|Жатыс",
+"«Мұғалім тапсырманы түсіндірді» сөйлеміндегі «тапсырманы» сөзі қай септікте тұр?|Табыс|Шығыс|Көмектес|Барыс",
+"«Біз сабақта жаңа тақырыпты талқыладық» сөйлеміндегі «сабақта» сөзі қай септікте тұр?|Ілік|Барыс|Жатыс|Шығыс",
+"Шығыс септігіндегі сөзді анықтаңыз.|Досымен|Досына|Досынан|Досының",
+"Көмектес септігіндегі сөзді көрсетіңіз.|Қаламмен|Қаламды|Қаламға|Қаламнан",
+"Сөйлемді дұрыс толықтырыңыз: «Мен ... жаңа ақпарат алдым».|мұғалімге|мұғалімнен|мұғалімнің|мұғаліммен",
+"Септік жалғауы дұрыс қолданылған сөйлемді табыңыз.|Мен досымның кездестім.|Мен досыма кездестім.|Мен досыммен кездестім.|Мен досымнан кездестім.",
+"Қатыстық сын есімді көрсетіңіз.|Әдемі|Ақылды|Таулы|Биік",
+"Сапалық сын есімді анықтаңыз.|Қысқы|Өнерлі|Сулы|Жомарт",
+"Салыстырмалы шырайдағы сын есімді табыңыз.|Қып-қызыл|Үлкенірек|Өте биік|Жап-жасыл",
+"Күшейтпелі шырайдағы сын есімді анықтаңыз.|Жақсырақ|Биіктеу|Сап-сары|Үлкен",
+"«Бұл ғимарат ана ғимараттан биігірек» сөйлеміндегі сын есімнің шырайын анықтаңыз.|Жай шырай|Салыстырмалы шырай|Күшейтпелі шырай|Асырмалы шырай",
+"Сын есімнің қатыстық түрін жасайтын жұрнақты көрсетіңіз.|-лар, -лер|-ға, -ге|-лы, -лі|-мын, -мін",
+"Сөйлемді мағынасына қарай толықтырыңыз: «Біздің колледжде ... мамандар жұмыс істейді».|тәжірибелі|тәжірибелер|тәжірибеге|тәжірибемен",
+"Сын есімнің шырайы дұрыс жасалған қатарды анықтаңыз.|Жақсы – жақсырақ – өте жақсы|Жақсы – жақсылар – жақсым|Биік – биіктер – биікке|Әдемі – әдемілер – әдеміні",
+"Сөйлемді қажетті жалғаумен толықтырыңыз: «Студенттер емтихан... дайындалып жатыр».|-ның|-ға|-ды|-мен",
+"Сөйлемдегі грамматикалық қате нұсқаны анықтаңыз.|Менің кітабым үстелде жатыр.|Біздің студенттер сабаққа қатысты.|Сендер тапсырманы орындадым.|Мұғалім студенттерге түсіндірді.",
+"Сөйлемді дұрыс толықтырыңыз: «Мен болашақта білікті маман ...».|боласың|боламыз|боламын|боласыз",
+"Қай сөйлемде көптік, тәуелдік және септік жалғаулары дұрыс қолданылған?|Достарымызбен саябаққа бардық.|Достарымыздармен саябаққа бардық.|Достарымдармен саябаққа бардық.|Достарымызға саябақпен бардық."
+].map(function(s){var a=s.split("|");return{q:a[0],o:a.slice(1)}});
+var KEY="CACBDBCABDCDBCCCCBABBBACCABCCDBCBCAABCCA".replace(/^(.{20})(.*)$/,"$1$2");
+var L="ABCD",ans=[],cur=0,left=DUR,tick=null,running=false,locked=false,viol=[],armed=false,confirmFin=false;
+function $(i){return document.getElementById(i)}
+function fmt(n){var m=Math.floor(n/60),s=n%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s}
+function show(id){["s0","s1","s2"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
+function log(t){var d=new Date();viol.push(d.toLocaleTimeString()+" — "+t)}
+function render(){
+var q=Q[cur];$("prog").textContent=(cur+1)+" / "+Q.length;$("qt").textContent=(cur+1)+". "+q.q;
+var h="";q.o.forEach(function(t,i){h+='<button class="o'+(ans[cur]===i?" s":"")+'" data-i="'+i+'">'+L[i]+") "+t+"</button>"});
+$("ops").innerHTML=h;
+$("pv").disabled=cur===0;$("nx").disabled=cur===Q.length-1;
+var m="";for(var i=0;i<Q.length;i++)m+='<button data-n="'+i+'" class="'+(ans[i]!=null?"d ":"")+(i===cur?"cur":"")+'">'+(i+1)+"</button>";
+$("map").innerHTML=m;
+}
+$("ops").onclick=function(e){var b=e.target.closest(".o");if(!b)return;ans[cur]=+b.dataset.i;render()};
+$("map").onclick=function(e){var b=e.target.closest("button");if(!b)return;cur=+b.dataset.n;render()};
+$("pv").onclick=function(){if(cur>0){cur--;render()}};
+$("nx").onclick=function(){if(cur<Q.length-1){cur++;render()}};
+function fs(){var el=document.documentElement;try{var p=el.requestFullscreen&&el.requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(x){}}
+function isFs(){return !!document.fullscreenElement}
+$("go").onclick=function(){
+var n=$("nm").value.trim(),g=$("gr").value.trim();
+if(!n||!g){$("e0").textContent="Тегі, аты және тобын толтырыңыз.";return}
+fs();show("s1");running=true;render();
+setTimeout(function(){armed=true},1200);
+tick=setInterval(function(){
+left--;var t=$("tm");t.textContent=fmt(Math.max(left,0));t.classList.toggle("lo",left<=300);
+if(left<=0)finish();
+},1000);
+};
+function lock(why){
+if(!running||!armed)return;
+log(why);
+if(locked)return;
+locked=true;$("lock").classList.add("on");
+}
+document.addEventListener("visibilitychange",function(){if(document.hidden)lock("Қойынды ауыстырылды немесе терезе жиылды")});
+window.addEventListener("blur",function(){lock("Терезе белсенділігін жоғалтты")});
+document.addEventListener("fullscreenchange",function(){if(!isFs())lock("Толық экран режимінен шығылды")});
+$("ul").onclick=function(){
+if($("cd").value===TEACHER_CODE){
+$("cd").value="";$("e1").textContent="";locked=false;$("lock").classList.remove("on");
+armed=false;fs();setTimeout(function(){armed=true},1200);
+}else{$("e1").textContent="Код қате."}
+};
+$("fin").onclick=function(){
+if(!confirmFin){confirmFin=true;$("fin").textContent="Растау: аяқтау?";setTimeout(function(){confirmFin=false;$("fin").textContent="Тестті аяқтау"},4000);return}
+finish();
+};
+function finish(){
+if(!running)return;running=false;clearInterval(tick);
+$("lock").classList.remove("on");
+try{if(isFs())document.exitFullscreen()}catch(x){}
+var sc=0,h="";
+Q.forEach(function(q,i){
+var k=L.indexOf(KEY[i]);
+if(ans[i]===k)sc++;
+else h+='<div class="r"><b>'+(i+1)+".</b> "+q.q+"<br>Сіздің жауап: "+(ans[i]==null?"—":'<span style="color:var(--bad)">'+L[ans[i]]+") "+q.o[ans[i]]+"</span>")+'<br>Дұрыс жауап: <span style="color:var(--ok)">'+L[k]+") "+q.o[k]+"</span></div>";
+});
+$("sc").textContent=sc+" / "+Q.length+" ("+Math.round(sc/Q.length*100)+"%)";
+$("who").textContent=$("nm").value.trim()+", "+$("gr").value.trim();
+$("vl").innerHTML="Бұзушылықтар: <b>"+viol.length+"</b>"+(viol.length?"<ul><li>"+viol.join("</li><li>")+"</li></ul>":"");
+$("rv").innerHTML=h||"<p>Барлық жауап дұрыс!</p>";
+var aa="";for(var j=0;j<Q.length;j++)aa+=(ans[j]==null?"-":L[ans[j]]);
+RES={time:new Date().toLocaleString(),name:$("nm").value.trim(),group:$("gr").value.trim(),score:sc,percent:Math.round(sc/Q.length*100),violations:viol.length,log:viol.join("; "),answers:aa,spent:fmt(DUR-Math.max(left,0))};
+send();
+show("s2");window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
