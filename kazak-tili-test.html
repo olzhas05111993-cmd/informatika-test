@@ -134,7 +134,8 @@ var Q=[
 "Сөйлемдегі грамматикалық қате нұсқаны анықтаңыз.|Менің кітабым үстелде жатыр.|Біздің студенттер сабаққа қатысты.|Сендер тапсырманы орындадым.|Мұғалім студенттерге түсіндірді.",
 "Сөйлемді дұрыс толықтырыңыз: «Мен болашақта білікті маман ...».|боласың|боламыз|боламын|боласыз",
 "Қай сөйлемде көптік, тәуелдік және септік жалғаулары дұрыс қолданылған?|Достарымызбен саябаққа бардық.|Достарымыздармен саябаққа бардық.|Достарымдармен саябаққа бардық.|Достарымызға саябақпен бардық."
-].map(function(s){var a=s.split("|");return{q:a[0],o:a.slice(1)}});
+].map(function(s,i){var a=s.split("|");return{id:i,q:a[0],o:a.slice(1)}});
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var KEY="CACBDBCABDCDBCCCCBABBBACCABCCDBCBCAABCCA".replace(/^(.{20})(.*)$/,"$1$2");
 var L="ABCD",ans=[],cur=0,left=DUR,tick=null,running=false,locked=false,viol=[],armed=false,confirmFin=false;
 function $(i){return document.getElementById(i)}
@@ -158,7 +159,7 @@ function isFs(){return !!document.fullscreenElement}
 $("go").onclick=function(){
 var n=$("nm").value.trim(),g=$("gr").value.trim();
 if(!n||!g){$("e0").textContent="Тегі, аты және тобын толтырыңыз.";return}
-fs();show("s1");running=true;render();
+shuffle(Q);ans=[];cur=0;fs();show("s1");running=true;render();
 setTimeout(function(){armed=true},1200);
 tick=setInterval(function(){
 left--;var t=$("tm");t.textContent=fmt(Math.max(left,0));t.classList.toggle("lo",left<=300);
@@ -190,7 +191,7 @@ $("lock").classList.remove("on");
 try{if(isFs())document.exitFullscreen()}catch(x){}
 var sc=0,h="";
 Q.forEach(function(q,i){
-var k=L.indexOf(KEY[i]);
+var k=L.indexOf(KEY[q.id]);
 if(ans[i]===k)sc++;
 else h+='<div class="r"><b>'+(i+1)+".</b> "+q.q+"<br>Сіздің жауап: "+(ans[i]==null?"—":'<span style="color:var(--bad)">'+L[ans[i]]+") "+q.o[ans[i]]+"</span>")+'<br>Дұрыс жауап: <span style="color:var(--ok)">'+L[k]+") "+q.o[k]+"</span></div>";
 });
@@ -198,7 +199,7 @@ $("sc").textContent=sc+" / "+Q.length+" ("+Math.round(sc/Q.length*100)+"%)";
 $("who").textContent=$("nm").value.trim()+", "+$("gr").value.trim();
 $("vl").innerHTML="Бұзушылықтар: <b>"+viol.length+"</b>"+(viol.length?"<ul><li>"+viol.join("</li><li>")+"</li></ul>":"");
 $("rv").innerHTML=h||"<p>Барлық жауап дұрыс!</p>";
-var aa="";for(var j=0;j<Q.length;j++)aa+=(ans[j]==null?"-":L[ans[j]]);
+var arr=[];Q.forEach(function(q,j){arr[q.id]=ans[j]==null?"-":L[ans[j]]});var aa=arr.join("");
 RES={time:new Date().toLocaleString(),name:$("nm").value.trim(),group:$("gr").value.trim(),score:sc,percent:Math.round(sc/Q.length*100),violations:viol.length,log:viol.join("; "),answers:aa,spent:fmt(DUR-Math.max(left,0))};
 send();
 show("s2");window.scrollTo(0,0);
